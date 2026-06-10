@@ -9,16 +9,16 @@ DB_PASS = os.getenv("DB_PASS", "lucy1809")
 
 
 
-REFRESH_INTERVAL = int(os.getenv("REFRESH_INTERVAL", "60"))
+REFRESH_INTERVAL = int(os.getenv("REFRESH_INTERVAL", "30"))
 
 def refresh_materialized_view():
     try:
         
         conn = psycopg2.connect(
-            host=DB_HOST,
-            database=DB_NAME,
-            user=DB_USER,
-            password=DB_PASS
+            host="localhost",
+            database="postgres",
+            user="postgres",
+            password="lucy1809"
         )
 
         conn.autocommit = True
@@ -27,7 +27,7 @@ def refresh_materialized_view():
         print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] Starting background refresh...")
         
        
-        cur.execute("REFRESH MATERIALIZED VIEW CONCURRENTLY mv_daily_fraud_summary;")
+        cur.execute("REFRESH MATERIALIZED VIEW mv_daily_fraud_summary;")
         
         print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] Success! View is up to date.")
         

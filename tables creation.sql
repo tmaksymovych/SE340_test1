@@ -80,7 +80,7 @@ CREATE TABLE audit_log (
 );
 
 
-CREATE TABLE exchange_rates (
+CREATE  TABLE exchange_rates (
     rate_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     currency CHAR(3) NOT NULL,
     rate_to_usd DECIMAL(15, 6) NOT NULL CHECK (rate_to_usd > 0),

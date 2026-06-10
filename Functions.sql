@@ -74,7 +74,7 @@ BEGIN
     END IF;
 
     SELECT rate_to_usd INTO v_rate
-    FROM exchange_rates
+    FROM public.exchange_rates
     WHERE currency = p_currency
       AND effective_date <= p_target_date
     ORDER BY effective_date DESC

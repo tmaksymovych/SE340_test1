@@ -19,5 +19,9 @@ LEFT JOIN fraud_alerts fa ON t.transaction_id = fa.transaction_id
 GROUP BY DATE(t.transaction_at)
 WITH DATA; -- force database to collect data RIGHT NOW!!!!!
 
+REFRESH MATERIALIZED VIEW mv_daily_fraud_summary;
 
 CREATE UNIQUE INDEX idx_mv_daily_summary_date ON mv_daily_fraud_summary(report_date);
+
+
+SELECT tablename FROM pg_tables WHERE tablename = 'exchange_rates';

@@ -60,6 +60,32 @@ SELECT
 FROM mv_daily_fraud_summary
 ORDER BY report_date DESC;
 
+
+SELECT * FROM mv_daily_fraud_summary;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 CREATE TABLE IF NOT EXISTS exchange_rates (
     rate_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     currency CHAR(3) NOT NULL,
